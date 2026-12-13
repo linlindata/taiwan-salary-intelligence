@@ -1,0 +1,225 @@
+{
+  "status": "partial",
+  "rows": [
+    {
+      "survey_year": 2023,
+      "month": "2023-07",
+      "annual_year": 2022,
+      "industry": "工業及服務業",
+      "occupation": "主管及監督人員",
+      "monthly_regular_ntd": 77000,
+      "annual_income_ntd": 1252000,
+      "precision": "rounded_press_release",
+      "source": "https://www.mol.gov.tw/1607/1632/1640/68881/post"
+    },
+    {
+      "survey_year": 2023,
+      "month": "2023-07",
+      "annual_year": 2022,
+      "industry": "工業及服務業",
+      "occupation": "專業人員",
+      "monthly_regular_ntd": 64000,
+      "annual_income_ntd": 1013000,
+      "precision": "rounded_press_release",
+      "source": "https://www.mol.gov.tw/1607/1632/1640/68881/post"
+    },
+    {
+      "survey_year": 2023,
+      "month": "2023-07",
+      "annual_year": 2022,
+      "industry": "工業及服務業",
+      "occupation": "基層技術工及勞力工",
+      "monthly_regular_ntd": 32000,
+      "annual_income_ntd": 411000,
+      "precision": "rounded_press_release",
+      "source": "https://www.mol.gov.tw/1607/1632/1640/68881/post"
+    },
+    {
+      "survey_year": 2023,
+      "month": "2023-07",
+      "annual_year": 2022,
+      "industry": "醫療保健及社會工作服務業",
+      "occupation": "專業人員",
+      "monthly_regular_ntd": 73000,
+      "annual_income_ntd": 1033000,
+      "precision": "rounded_press_release",
+      "source": "https://www.mol.gov.tw/1607/1632/1640/68881/post"
+    },
+    {
+      "survey_year": 2023,
+      "month": "2023-07",
+      "annual_year": 2022,
+      "industry": "金融及保險業",
+      "occupation": "專業人員",
+      "monthly_regular_ntd": 72000,
+      "annual_income_ntd": 1336000,
+      "precision": "rounded_press_release",
+      "source": "https://www.mol.gov.tw/1607/1632/1640/68881/post"
+    },
+    {
+      "survey_year": 2023,
+      "month": "2023-07",
+      "annual_year": 2022,
+      "industry": "運輸及倉儲業",
+      "occupation": "專業人員",
+      "monthly_regular_ntd": 66000,
+      "annual_income_ntd": 1250000,
+      "precision": "rounded_press_release",
+      "source": "https://www.mol.gov.tw/1607/1632/1640/68881/post"
+    },
+    {
+      "survey_year": 2023,
+      "month": "2023-07",
+      "annual_year": 2022,
+      "industry": "運輸及倉儲業",
+      "occupation": "技術員及助理專業人員",
+      "monthly_regular_ntd": 89000,
+      "annual_income_ntd": 1197000,
+      "precision": "rounded_press_release",
+      "source": "https://www.mol.gov.tw/1607/1632/1640/68881/post"
+    },
+    {
+      "survey_year": 2023,
+      "month": "2023-07",
+      "annual_year": 2022,
+      "industry": "金融及保險業",
+      "occupation": "技術員及助理專業人員",
+      "monthly_regular_ntd": 62000,
+      "annual_income_ntd": 1079000,
+      "precision": "rounded_press_release",
+      "source": "https://www.mol.gov.tw/1607/1632/1640/68881/post"
+    },
+    {
+      "survey_year": 2023,
+      "month": "2023-07",
+      "annual_year": 2022,
+      "industry": "運輸及倉儲業",
+      "occupation": "服務及銷售工作人員",
+      "monthly_regular_ntd": 64000,
+      "annual_income_ntd": 708000,
+      "precision": "rounded_press_release",
+      "source": "https://www.mol.gov.tw/1607/1632/1640/68881/post"
+    },
+    {
+      "survey_year": 2023,
+      "month": "2023-07",
+      "annual_year": 2022,
+      "industry": "金融及保險業",
+      "occupation": "服務及銷售工作人員",
+      "monthly_regular_ntd": 49000,
+      "annual_income_ntd": 1023000,
+      "precision": "rounded_press_release",
+      "source": "https://www.mol.gov.tw/1607/1632/1640/68881/post"
+    },
+    {
+      "survey_year": 2024,
+      "month": "2024-07",
+      "annual_year": 2023,
+      "industry": "工業及服務業",
+      "occupation": "主管及監督人員",
+      "monthly_regular_ntd": 78000,
+      "annual_income_ntd": 1269000,
+      "precision": "rounded_press_release",
+      "source": "https://www.mol.gov.tw/1607/1632/1640/80495/post"
+    },
+    {
+      "survey_year": 2024,
+      "month": "2024-07",
+      "annual_year": 2023,
+      "industry": "工業及服務業",
+      "occupation": "專業人員",
+      "monthly_regular_ntd": 66000,
+      "annual_income_ntd": 1035000,
+      "precision": "rounded_press_release",
+      "source": "https://www.mol.gov.tw/1607/1632/1640/80495/post"
+    },
+    {
+      "survey_year": 2024,
+      "month": "2024-07",
+      "annual_year": 2023,
+      "industry": "工業及服務業",
+      "occupation": "基層技術工及勞力工",
+      "monthly_regular_ntd": 32000,
+      "annual_income_ntd": 423000,
+      "precision": "rounded_press_release",
+      "source": "https://www.mol.gov.tw/1607/1632/1640/80495/post"
+    },
+    {
+      "survey_year": 2024,
+      "month": "2024-07",
+      "annual_year": 2023,
+      "industry": "醫療保健及社會工作服務業",
+      "occupation": "專業人員",
+      "monthly_regular_ntd": 76000,
+      "annual_income_ntd": 1085000,
+      "precision": "rounded_press_release",
+      "source": "https://www.mol.gov.tw/1607/1632/1640/80495/post"
+    },
+    {
+      "survey_year": 2024,
+      "month": "2024-07",
+      "annual_year": 2023,
+      "industry": "金融及保險業",
+      "occupation": "專業人員",
+      "monthly_regular_ntd": 73000,
+      "annual_income_ntd": 1336000,
+      "precision": "rounded_press_release",
+      "source": "https://www.mol.gov.tw/1607/1632/1640/80495/post"
+    },
+    {
+      "survey_year": 2024,
+      "month": "2024-07",
+      "annual_year": 2023,
+      "industry": "運輸及倉儲業",
+      "occupation": "專業人員",
+      "monthly_regular_ntd": 68000,
+      "annual_income_ntd": 1140000,
+      "precision": "rounded_press_release",
+      "source": "https://www.mol.gov.tw/1607/1632/1640/80495/post"
+    },
+    {
+      "survey_year": 2024,
+      "month": "2024-07",
+      "annual_year": 2023,
+      "industry": "運輸及倉儲業",
+      "occupation": "技術員及助理專業人員",
+      "monthly_regular_ntd": 94000,
+      "annual_income_ntd": 1223000,
+      "precision": "rounded_press_release",
+      "source": "https://www.mol.gov.tw/1607/1632/1640/80495/post"
+    },
+    {
+      "survey_year": 2024,
+      "month": "2024-07",
+      "annual_year": 2023,
+      "industry": "金融及保險業",
+      "occupation": "技術員及助理專業人員",
+      "monthly_regular_ntd": 67000,
+      "annual_income_ntd": 1024000,
+      "precision": "rounded_press_release",
+      "source": "https://www.mol.gov.tw/1607/1632/1640/80495/post"
+    },
+    {
+      "survey_year": 2024,
+      "month": "2024-07",
+      "annual_year": 2023,
+      "industry": "運輸及倉儲業",
+      "occupation": "服務及銷售工作人員",
+      "monthly_regular_ntd": 63000,
+      "annual_income_ntd": 798000,
+      "precision": "rounded_press_release",
+      "source": "https://www.mol.gov.tw/1607/1632/1640/80495/post"
+    },
+    {
+      "survey_year": 2024,
+      "month": "2024-07",
+      "annual_year": 2023,
+      "industry": "金融及保險業",
+      "occupation": "服務及銷售工作人員",
+      "monthly_regular_ntd": 52000,
+      "annual_income_ntd": 1044000,
+      "precision": "rounded_press_release",
+      "source": "https://www.mol.gov.tw/1607/1632/1640/80495/post"
+    }
+  ]
+}
