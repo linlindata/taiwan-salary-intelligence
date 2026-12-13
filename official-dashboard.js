@@ -17,7 +17,25 @@ async function region(){try{let rows=await load("regional-employee-compensation"
 async function company(){try{let n=E("nc-market").value,rows=await load(n),keys=Object.keys(rows[0]),field=keys.find(k=>k.includes("薪資中位數")&&!k.includes("變動"))||keys.find(k=>k.includes("薪資平均數")&&!k.includes("變動")),name=keys.find(k=>k==="公司名稱"),code=keys.find(k=>k==="公司代號"),year=keys.find(k=>k==="報告年度"),q=E("nc-search").value.trim();if(!field||!name)throw Error("欄位需人工核對");let data=rows.filter(r=>!q||String(r[name]).includes(q)||String(r[code]).includes(q)).map(r=>({label:r[code]+" "+r[name],v:num(r[field])===null?null:num(r[field])*1000,info:r[name]+"｜報告年度 "+r[year]+"｜"+field+" "+r[field]})).filter(r=>r.v!==null).sort((a,b)=>b.v-a.v);cards(E("nc-kpi"),[["符合條件",data.length+" 家／列"],["最高統計值",money(data[0]?.v)+" 元"],["指標",field]]);bars(E("nc-chart"),data.slice(0,30),E("nc-tip"));E("nc-status").textContent="公開資訊觀測站｜顯示前30項；原始單位千元／人，換算為元。"}catch(e){E("nc-status").textContent="載入失敗："+e.message}}
 async function entry(){try{let rows=await load("entry-wage-average"),years=[...new Set(rows.map(r=>r["年度"]))];if(!E("ne-year").options.length){opts(E("ne-year"),years.map(y=>[y,y]).reverse());opts(E("ne-edu"),[["","所有學歷"],...[...new Set(rows.map(r=>r["教育程度別"]))].map(k=>[k,k])]);}let filtered=rows.filter(r=>r["年度"]===E("ne-year").value&&(!E("ne-edu").value||r["教育程度別"]===E("ne-edu").value));bars(E("ne-chart"),filtered.map(r=>({label:r["教育程度別"]+"｜"+r["特性別"],v:num(r["薪資平均數（千元）"])===null?null:num(r["薪資平均數（千元）"])*1000})).filter(r=>r.v!==null).sort((a,b)=>b.v-a.v).slice(0,30),E("ne-tip"));E("ne-status").textContent="勞動部初任人員平均薪資｜原始民國年度；非全體在職員工薪資。"}catch(e){E("ne-status").textContent=e.message}}
 const routes={"official-trend":trend,"official-occupation":occupations,"official-region":region,"official-company":company,"official-entry":entry};opts(E("no-ind"),Object.entries(industries));E("no-ind").value="retail";for(const [ids,fn] of [[["nt-metric","nt-a","nt-b","nt-frequency","nt-range"],trend],[["no-ind","no-code","no-metric","no-search"],occupations],[["nr-year","nr-city"],region],[["nc-market","nc-search"],company],[["ne-year","ne-edu"],entry]])for(const id of ids)E(id).addEventListener(id.endsWith("search")?"input":"change",fn);
-function route(){const k=location.hash.slice(1),salary=['','salary','monthly','query','matrix','benchmark','official-trend','official-occupation','official-region'];const active=salary.includes(k)?['official-trend','official-occupation','official-region']:['company','official-company'].includes(k)?['official-company']:['market','official-entry'].includes(k)?['official-entry']:[];document.querySelectorAll(".official-page").forEach(s=>s.hidden=!active.includes(s.id));active.forEach(id=>routes[id]());}
+let initialized=false;
+async function shared(){
+ const ind=E("shared-industry").value,metric=E("shared-metric").value;
+ E("no-ind").value=ind;E("no-metric").value=metric;E("no-search").value=E("shared-job").value;
+ E("nt-metric").value=metric==="annual"?"monthly-total":"monthly-regular";
+ if(metric==="annual")E("nt-frequency").value="year";
+ else E("nt-frequency").value="month";
+ const rows=await load(E("nt-metric").value);
+ if(!E("nt-a").options.length){const keys=Object.keys(rows[0]).filter(k=>!k.includes("Year_and_month"));opts(E("nt-a"),keys.map(k=>[k,clean(k)]));opts(E("nt-b"),[["","不比較"],...keys.map(k=>[k,clean(k)])]);}
+ const option=[...E("nt-a").options].find(o=>o.text===industries[ind]);
+ if(option)E("nt-a").value=option.value;else{const all=[...E("nt-a").options].find(o=>o.text==="工業及服務業");if(all)E("nt-a").value=all.value;}
+ await Promise.all([trend(),occupations()]);
+}
+opts(E("shared-industry"),Object.entries(industries));E("shared-industry").value="retail";
+for(const id of ["shared-industry","shared-metric"])E(id).addEventListener("change",()=>shared().catch(e=>E("nt-status").textContent=e.message));
+E("shared-job").addEventListener("input",()=>{E("no-search").value=E("shared-job").value;occupations()});
+document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>E(b.dataset.jump).scrollIntoView({behavior:"smooth",block:"start"}));
+function route(){const source=location.hash==="#sources";document.querySelectorAll(".official-page").forEach(s=>s.hidden=source);if(!source&&!initialized){initialized=true;shared().catch(e=>E("nt-status").textContent=e.message);region();company();entry();}}
+
 window.addEventListener("hashchange",route);route();
 fetch(base+"manifest.json").then(r=>r.json()).then(j=>{const good=Object.values(j.sources).filter(v=>v.status==="downloaded");E("official-count").textContent=good.length+" 個已入庫資料集 · "+good.reduce((n,v)=>n+(v.rows||0),0).toLocaleString()+" 原始列（含非薪資指標）"}).catch(()=>{E("official-count").textContent="資料清單暫時無法讀取"});
 })();
