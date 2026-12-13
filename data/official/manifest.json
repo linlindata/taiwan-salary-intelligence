@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-13T15:53:56.976134+00:00",
+  "checked_at": "2026-12-13T16:01:26.104939+00:00",
   "sources": {
     "monthly-regular": {
       "periods": {
@@ -4367,6 +4367,63 @@
         "高雄縣_Kaohsiung_County_百分比"
       ],
       "sha256": "14348756533121fddbeff5b3a71bc3095fcb8fb840b2ca2cde7848b058519ca8"
+    },
+    "employment-type-wages-2014": {
+      "periods": {
+        "年度": [
+          "2014"
+        ]
+      },
+      "numeric_cells": 158,
+      "status": "downloaded",
+      "url": "https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/Mp05019.xml",
+      "rows": 60,
+      "fields": [
+        "全時員工_金額_新臺幣元",
+        "年度",
+        "總計_金額_新臺幣元",
+        "部分工時員工_金額_新臺幣元",
+        "項目別_金額_新臺幣元"
+      ],
+      "sha256": "37be8ee2b400b529cf1e3f89dee2179897760e8e87e0d1f6b06835d6ae797636"
+    },
+    "employment-type-wages-2015": {
+      "periods": {
+        "年度": [
+          "2015"
+        ]
+      },
+      "numeric_cells": 158,
+      "status": "downloaded",
+      "url": "https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/Mp05019A104.xml",
+      "rows": 60,
+      "fields": [
+        "全時員工_金額_新臺幣元",
+        "年度",
+        "總計_金額_新臺幣元",
+        "部分工時員工_金額_新臺幣元",
+        "項目別_金額_新臺幣元"
+      ],
+      "sha256": "904c3d737c51ea07407ddaddeddfc8cb4b25b58841599be7ce07293c23120ce4"
+    },
+    "employment-type-wages-2016": {
+      "periods": {
+        "年度": [
+          "2016"
+        ]
+      },
+      "numeric_cells": 156,
+      "status": "downloaded",
+      "url": "https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/MP05019A105.xml",
+      "rows": 60,
+      "fields": [
+        "全時員工_金額_新臺幣元",
+        "年度",
+        "總計_金額_新臺幣元",
+        "部分工時員工_金額_新臺幣元",
+        "項目別_金額_新臺幣元"
+      ],
+      "sha256": "cee9377ed56295b87be497a62cb1debffbe67ccf6fcd6c1aba0130d6cf670d55"
     }
   }
 }
