@@ -2,6 +2,7 @@ import urllib.request, pathlib, json, xml.etree.ElementTree as ET, hashlib, re
 from datetime import datetime, timezone
 root=pathlib.Path("data/official"); root.mkdir(parents=True,exist_ok=True)
 sources={"monthly-regular":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/230037/mp05002.xml","monthly-total":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/230037/mp05001.xml","occupation-retail":"https://apiservice.mol.gov.tw/OdService/download/A17000000J-030093-7Yq","occupation-professional":"https://apiservice.mol.gov.tw/OdService/download/A17000000J-030099-PIe"}
+sources.update({"occupation-manufacturing":"https://apiservice.mol.gov.tw/OdService/download/A17000000J-030089-dE0","occupation-accommodation":"https://apiservice.mol.gov.tw/OdService/download/A17000000J-030095-yGC","occupation-mining":"https://apiservice.mol.gov.tw/OdService/download/A17000000J-020067-4V3","insured-region-2025":"https://apiservice.mol.gov.tw/OdService/download/A17000000J-030213-Qip","insured-region-codes":"https://apiservice.mol.gov.tw/OdService/download/A17000000J-030213-bCd"})
 report={}
 for name,url in sources.items():
     try:
@@ -19,10 +20,13 @@ for name,url in sources.items():
                 records=next((v for v in obj.values() if isinstance(v,list) and v and isinstance(v[0],dict)),[])
         if len(records)<10 or not all(isinstance(x,dict) for x in records): raise ValueError("Unexpected schema or too few rows")
         fields=sorted(set().union(*(x.keys() for x in records)))
-        if not any(re.search("年月|年度|year|month",str(k),re.I) for k in fields): raise ValueError("No period field; manual schema inspection required")
+        if not name.startswith("insured-region-") and not any(re.search("年月|年度|year|month",str(k),re.I) for k in fields): raise ValueError("No period field; manual schema inspection required")
         (root/(name+"."+ext)).write_bytes(raw)
         (root/(name+".records.json")).write_text(json.dumps(records,ensure_ascii=False,indent=2),encoding="utf-8")
-        report[name]={"status":"downloaded","url":url,"rows":len(records),"fields":fields,"sha256":hashlib.sha256(raw).hexdigest()}
+        period_keys=[k for k in fields if re.search("年月別|^年度$|^更新年月$",k)]
+        periods={k:sorted({str(x.get(k,"")) for x in records}) for k in period_keys}
+        numeric_cells=sum(bool(re.fullmatch(r"[+-]?\d+(?:\.\d+)?",str(v).replace(",",""))) for x in records for k,v in x.items() if k not in period_keys)
+        report[name]={"periods":periods,"numeric_cells":numeric_cells,"status":"downloaded","url":url,"rows":len(records),"fields":fields,"sha256":hashlib.sha256(raw).hexdigest()}
     except Exception as e:
         report[name]={"status":"failed","url":url,"error":str(e)}
 (root/"manifest.json").write_text(json.dumps({"checked_at":datetime.now(timezone.utc).isoformat(),"sources":report},ensure_ascii=False,indent=2),encoding="utf-8")
