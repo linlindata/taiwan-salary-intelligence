@@ -15,6 +15,7 @@ sources.update({"employment-type-wages-2014":"https://ws.dgbas.gov.tw/001/Upload
 sources["labor-compensation-structure"]="https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/232593/mp05004.xml"
 sources["listed-company-wages"]="https://mopsfin.twse.com.tw/opendata/t187ap46_L_5.csv"
 sources.update({"vacancy-offered-wage-2015":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/Mp05044.xml","vacancy-offered-wage-2016":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/Mp05044A105.xml","vacancy-offered-wage-2017":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/MP05044A106.xml","vacancy-offered-wage-2018":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/MP05044A107.xml","vacancy-offered-wage-2019":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/MP05044A108.xml","vacancy-offered-wage-2020":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/MP05044A109.xml","vacancy-offered-wage-2021":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/MP05044A110.xml","vacancy-offered-wage-2022":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/mp05044a111.xml","vacancy-offered-wage-2023":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/232922/mp05044a112.xml","vacancy-offered-wage-2024":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/234463/mp05044a113.xml"})
+sources.update({"normal-hours-2014":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/Mp05020.xml","normal-hours-2015":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/Mp05020A104.xml","normal-hours-2016":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/MP05020A105.xml"})
 report={}
 for name,url in sources.items():
     try:
@@ -47,6 +48,10 @@ for name,url in sources.items():
             fields=sorted(set(fields+["年度"]))
         if name.startswith("vacancy-offered-wage-"):
             if not any("元" in k or "薪資" in k for k in fields): raise ValueError("Missing wage fields")
+            for record in records: record["年度"]=name[-4:]
+            fields=sorted(set(fields+["年度"]))
+        if name.startswith("normal-hours-"):
+            if not all(any(s in k for k in fields) for s in ("全時","部分工時","小時")): raise ValueError("Missing normal working hours fields")
             for record in records: record["年度"]=name[-4:]
             fields=sorted(set(fields+["年度"]))
         if name.startswith("weekly-hours-"):
