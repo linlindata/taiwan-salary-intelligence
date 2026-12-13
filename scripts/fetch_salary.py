@@ -13,6 +13,7 @@ sources.update({"census-regional-services-2016":"https://ws.dgbas.gov.tw/001/Upl
 sources.update({"monthly-unemployment":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/230038/mp0101a07.xml","regional-unemployment":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/230038/mp0101a10.xml"})
 sources.update({"employment-type-wages-2014":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/Mp05019.xml","employment-type-wages-2015":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/Mp05019A104.xml","employment-type-wages-2016":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/MP05019A105.xml"})
 sources["labor-compensation-structure"]="https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/232593/mp05004.xml"
+sources["listed-company-wages"]="https://mopsfin.twse.com.tw/opendata/t187ap46_L_5.csv"
 report={}
 for name,url in sources.items():
     try:
@@ -47,6 +48,7 @@ for name,url in sources.items():
             if not any("小時" in k or "時數" in k for k in fields): raise ValueError("Missing working hours fields")
             for record in records: record["年度"]=name[-4:]
             fields=sorted(set(fields+["年度"]))
+        if name=="listed-company-wages" and not any("薪資中位數" in k for k in fields): raise ValueError("Missing company median wage field")
         if not name.startswith("insured-region-") and not any(re.search("年月|年度|年別|^年$|year|month|TIME_PERIOD",str(k),re.I) for k in fields): raise ValueError("No period field; manual schema inspection required")
         (root/(name+"."+ext)).write_bytes(raw)
         (root/(name+".records.json")).write_text(json.dumps(records,ensure_ascii=False,indent=2),encoding="utf-8")
