@@ -9,6 +9,7 @@ sources.update({"occupation-education":"https://apiservice.mol.gov.tw/OdService/
 sources.update({"regional-employee-compensation":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/232214/082-%E6%89%80%E5%BE%97%E6%94%B6%E5%85%A5%E8%80%85%E5%B9%B3%E5%9D%87%E6%AF%8F%E4%BA%BA%E5%8F%97%E5%83%B1%E4%BA%BA%E5%93%A1%E5%A0%B1%E9%85%AC%E6%8C%89%E5%8D%80%E5%9F%9F%E5%88%A5%E5%88%86.csv","occupation-employee-compensation":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/232214/087-%E6%89%80%E5%BE%97%E6%94%B6%E5%85%A5%E8%80%85%E5%B9%B3%E5%9D%87%E6%AF%8F%E4%BA%BA%E5%8F%97%E5%83%B1%E4%BA%BA%E5%93%A1%E5%A0%B1%E9%85%AC%E6%8C%89%E8%81%B7%E6%A5%AD%E5%88%A5%E5%88%86.csv","monthly-employment":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/230037/mp05003.xml"})
 sources.update({"weekly-hours-2015":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231804/Mp04066.xml","weekly-hours-2016":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231804/Mp04066A105.xml","weekly-hours-2017":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231804/Mp04066A106.xml","weekly-hours-2018":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231804/Mp04066A107.xml","weekly-hours-2019":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231804/Mp04066A108.xml","weekly-hours-2020":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231804/Mp04066A109.xml","weekly-hours-2021":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231804/Mp04066A110.xml","weekly-hours-2022":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231804/mp04066a111.xml","weekly-hours-2023":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/233304/mp04066a112.xml","weekly-hours-2024":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/234748/mp04066a113.xml","weekly-hours-2025":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/236096/mp04066a114.xml"})
 sources["consumer-price-index"]="https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/230555/pr0101a1m.xml"
+sources.update({"census-regional-services-2016":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231806/Mp02318.xml","census-regional-services-2021":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/233674/mp02318a110.xml"})
 report={}
 for name,url in sources.items():
     try:
@@ -31,6 +32,10 @@ for name,url in sources.items():
                 records=next((v for v in obj.values() if isinstance(v,list) and v and isinstance(v[0],dict)),[])
         if len(records)<(3 if name.startswith("workforce-demographics") else 10) or not all(isinstance(x,dict) for x in records): raise ValueError("Unexpected schema or too few rows")
         fields=sorted(set().union(*(x.keys() for x in records)))
+        if name.startswith("census-regional-"):
+            if not any("薪資" in k for k in fields) or not any("人數" in k for k in fields): raise ValueError("Missing census payroll or headcount fields")
+            for record in records: record["年度"]=name[-4:]
+            fields=sorted(set(fields+["年度"]))
         if name.startswith("weekly-hours-"):
             if not any("小時" in k or "時數" in k for k in fields): raise ValueError("Missing working hours fields")
             for record in records: record["年度"]=name[-4:]
