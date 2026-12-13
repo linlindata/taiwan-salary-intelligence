@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-13T16:10:34.885369+00:00",
+  "checked_at": "2026-12-13T16:15:17.273299+00:00",
   "sources": {
     "monthly-regular": {
       "periods": {
@@ -4889,6 +4889,63 @@
         "項目別"
       ],
       "sha256": "ec33e4f68a647d6b6083107dacf2e26c78fe09176063a71473a352d2fef69892"
+    },
+    "normal-hours-2014": {
+      "periods": {
+        "年度": [
+          "2014"
+        ]
+      },
+      "numeric_cells": 158,
+      "status": "downloaded",
+      "url": "https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/Mp05020.xml",
+      "rows": 60,
+      "fields": [
+        "全時員工_小時_時數",
+        "年度",
+        "總計_小時_時數",
+        "部分工時員工_小時_時數",
+        "項目別_小時_時數"
+      ],
+      "sha256": "f99037692c4272afe79894c4c5a25e9b16921a2f3e387b2a81a3684effaa405d"
+    },
+    "normal-hours-2015": {
+      "periods": {
+        "年度": [
+          "2015"
+        ]
+      },
+      "numeric_cells": 158,
+      "status": "downloaded",
+      "url": "https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/Mp05020A104.xml",
+      "rows": 60,
+      "fields": [
+        "全時員工_小時_時數",
+        "年度",
+        "總計_小時_時數",
+        "部分工時員工_小時_時數",
+        "項目別_小時_時數"
+      ],
+      "sha256": "d9afb929b3849cc9b8891cffb372aafe684c53ca1bc12f1dacb4abef017a1122"
+    },
+    "normal-hours-2016": {
+      "periods": {
+        "年度": [
+          "2016"
+        ]
+      },
+      "numeric_cells": 156,
+      "status": "downloaded",
+      "url": "https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/MP05020A105.xml",
+      "rows": 60,
+      "fields": [
+        "全時員工_小時_時數",
+        "年度",
+        "總計_小時_時數",
+        "部分工時員工_小時_時數",
+        "項目別_小時_時數"
+      ],
+      "sha256": "35763139de9c62880f3634eff60a5cb6c8f9c937fcf50c0d14ad2b7c62bc18e6"
     }
   }
 }
