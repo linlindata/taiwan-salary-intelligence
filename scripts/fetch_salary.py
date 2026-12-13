@@ -11,6 +11,7 @@ sources.update({"weekly-hours-2015":"https://ws.dgbas.gov.tw/001/Upload/461/relf
 sources["consumer-price-index"]="https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/230555/pr0101a1m.xml"
 sources.update({"census-regional-services-2016":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231806/Mp02318.xml","census-regional-services-2021":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/233674/mp02318a110.xml"})
 sources.update({"monthly-unemployment":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/230038/mp0101a07.xml","regional-unemployment":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/230038/mp0101a10.xml"})
+sources.update({"employment-type-wages-2014":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/Mp05019.xml","employment-type-wages-2015":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/Mp05019A104.xml","employment-type-wages-2016":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/MP05019A105.xml"})
 report={}
 for name,url in sources.items():
     try:
@@ -35,6 +36,10 @@ for name,url in sources.items():
         fields=sorted(set().union(*(x.keys() for x in records)))
         if name.startswith("census-regional-"):
             if not any("薪資" in k for k in fields) or not any("人數" in k for k in fields): raise ValueError("Missing census payroll or headcount fields")
+            for record in records: record["年度"]=name[-4:]
+            fields=sorted(set(fields+["年度"]))
+        if name.startswith("employment-type-wages-"):
+            if not any("全時" in k for k in fields) or not any("部分工時" in k for k in fields): raise ValueError("Missing employment type wages")
             for record in records: record["年度"]=name[-4:]
             fields=sorted(set(fields+["年度"]))
         if name.startswith("weekly-hours-"):
