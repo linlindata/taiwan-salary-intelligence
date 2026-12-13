@@ -16,6 +16,7 @@ sources["labor-compensation-structure"]="https://ws.dgbas.gov.tw/001/Upload/461/
 sources["listed-company-wages"]="https://mopsfin.twse.com.tw/opendata/t187ap46_L_5.csv"
 sources.update({"vacancy-offered-wage-2015":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/Mp05044.xml","vacancy-offered-wage-2016":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/Mp05044A105.xml","vacancy-offered-wage-2017":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/MP05044A106.xml","vacancy-offered-wage-2018":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/MP05044A107.xml","vacancy-offered-wage-2019":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/MP05044A108.xml","vacancy-offered-wage-2020":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/MP05044A109.xml","vacancy-offered-wage-2021":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/MP05044A110.xml","vacancy-offered-wage-2022":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/mp05044a111.xml","vacancy-offered-wage-2023":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/232922/mp05044a112.xml","vacancy-offered-wage-2024":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/234463/mp05044a113.xml"})
 sources.update({"normal-hours-2014":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/Mp05020.xml","normal-hours-2015":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/Mp05020A104.xml","normal-hours-2016":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/MP05020A105.xml"})
+sources["otc-company-wages"]="https://www.tpex.org.tw/openapi/v1/t187ap46_O_5"
 report={}
 for name,url in sources.items():
     try:
@@ -58,7 +59,7 @@ for name,url in sources.items():
             if not any("小時" in k or "時數" in k for k in fields): raise ValueError("Missing working hours fields")
             for record in records: record["年度"]=name[-4:]
             fields=sorted(set(fields+["年度"]))
-        if name=="listed-company-wages" and not any("薪資中位數" in k for k in fields): raise ValueError("Missing company median wage field")
+        if name in ("listed-company-wages","otc-company-wages") and not any("薪資中位數" in k for k in fields): raise ValueError("Missing company median wage field")
         if not name.startswith("insured-region-") and not any(re.search("年月|年度|年別|^年$|year|month|TIME_PERIOD",str(k),re.I) for k in fields): raise ValueError("No period field; manual schema inspection required")
         (root/(name+"."+ext)).write_bytes(raw)
         (root/(name+".records.json")).write_text(json.dumps(records,ensure_ascii=False,indent=2),encoding="utf-8")
