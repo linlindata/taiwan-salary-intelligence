@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 root=pathlib.Path("data/official/annual-wage-distribution"); root.mkdir(parents=True,exist_ok=True)
 # Discover actual official attachment URLs instead of guessing filenames.
 from html.parser import HTMLParser
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin, urlparse, quote, urlsplit, urlunsplit
 class Links(HTMLParser):
     def __init__(self):
         super().__init__(); self.links=[]; self.href=None; self.label=[]
@@ -25,6 +25,8 @@ for year,page in pages.items():
         parser=Links(); parser.feed(html); seen=set()
         for href,label in parser.links:
             url=urljoin(page,href)
+            parts=urlsplit(url)
+            url=urlunsplit((parts.scheme,parts.netloc,quote(parts.path,safe="/%:@!url=urljoin(page,href)'()*+,;=-._~"),quote(parts.query,safe="%=&/:?+;,@-._~"),""))
             if "EXCEL" not in label.upper() and not urlparse(url).path.lower().endswith(".xlsx"): continue
             if urlparse(url).hostname not in ("ws.dgbas.gov.tw","www.dgbas.gov.tw") or url in seen: continue
             seen.add(url)
