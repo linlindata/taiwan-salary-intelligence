@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'scripts/fetch_salary.py'
+      - 'scripts/fetch_annual_distribution.py'
       - '.github/workflows/import-salary.yml'
 permissions:
   contents: write
@@ -21,6 +22,8 @@ jobs:
           python-version: '3.12'
       - name: Download and validate official data
         run: python scripts/fetch_salary.py
+      - name: Download annual wage distribution workbooks
+        run: python scripts/fetch_annual_distribution.py
       - name: Commit verified data and import status
         run: |
           git config user.name "github-actions[bot]"
