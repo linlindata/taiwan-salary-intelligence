@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-13T15:23:30.843725+00:00",
+  "checked_at": "2026-12-13T15:35:18.425526+00:00",
   "sources": {
     "monthly-regular": {
       "periods": {
@@ -1438,6 +1438,162 @@
         "統計項目"
       ],
       "sha256": "c82aec7260e369d5fe208c1c58fe4b7e410f8d2ae36d0a0679ba0523cc715d13"
+    },
+    "occupation-transport": {
+      "periods": {
+        "年度": [
+          "2025"
+        ]
+      },
+      "numeric_cells": 1956,
+      "status": "downloaded",
+      "url": "https://apiservice.mol.gov.tw/OdService/download/A17000000J-030094-znx",
+      "rows": 885,
+      "fields": [
+        "113年1月至113年12月全年薪資所得（金額萬元）",
+        "7月底受僱員工人數",
+        "7月經常性薪資（金額元）",
+        "年度",
+        "序號",
+        "職類別",
+        "行業別"
+      ],
+      "sha256": "83e6ce209bb119bad20183691967f2a90e76e81ac91789321355e13418e48e80"
+    },
+    "workforce-demographics-2006": {
+      "status": "failed",
+      "url": "https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/232594/mp05003.xml",
+      "error": "not well-formed (invalid token): line 3, column 9"
+    },
+    "workforce-demographics-1997": {
+      "status": "failed",
+      "url": "https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231844/Mp05003A.xml",
+      "error": "Unexpected schema or too few rows"
+    },
+    "occupation-other-services": {
+      "periods": {
+        "年度": [
+          "2025"
+        ]
+      },
+      "numeric_cells": 635,
+      "status": "downloaded",
+      "url": "https://apiservice.mol.gov.tw/OdService/download/A17000000J-030104-mnq",
+      "rows": 356,
+      "fields": [
+        "113年1月至113年12月全年薪資所得（金額萬元）",
+        "7月底受僱員工人數",
+        "7月經常性薪資（金額元）",
+        "年度",
+        "序號",
+        "職類別",
+        "行業別"
+      ],
+      "sha256": "8c6d98870a9117c128324c709813b4170737c59a41a10fdcd452b8c17bbd85f1"
+    },
+    "occupation-health": {
+      "periods": {
+        "年度": [
+          "2025"
+        ]
+      },
+      "numeric_cells": 800,
+      "status": "downloaded",
+      "url": "https://apiservice.mol.gov.tw/OdService/download/A17000000J-030102-3v9",
+      "rows": 320,
+      "fields": [
+        "113年1月至113年12月全年薪資所得（金額萬元）",
+        "7月底受僱員工人數",
+        "7月經常性薪資（金額元）",
+        "年度",
+        "序號",
+        "職類別",
+        "行業別"
+      ],
+      "sha256": "d1258c952897ea57d13c949ef552ce77bae7feb85c0bdfe259511184e2f35870"
+    },
+    "occupation-electricity": {
+      "periods": {
+        "年度": [
+          "2025"
+        ]
+      },
+      "numeric_cells": 600,
+      "status": "downloaded",
+      "url": "https://apiservice.mol.gov.tw/OdService/download/A17000000J-030090-d2m",
+      "rows": 249,
+      "fields": [
+        "113年1月至113年12月全年薪資所得（金額萬元）",
+        "7月底受僱員工人數",
+        "7月經常性薪資（金額元）",
+        "年度",
+        "序號",
+        "職類別",
+        "行業別"
+      ],
+      "sha256": "2d7c079bc1b87fb3f9dfd60ab928052134167fc24512083992a85503dd6e638a"
+    },
+    "occupation-information": {
+      "periods": {
+        "年度": [
+          "2025"
+        ]
+      },
+      "numeric_cells": 1296,
+      "status": "downloaded",
+      "url": "https://apiservice.mol.gov.tw/OdService/download/A17000000J-030096-kNI",
+      "rows": 624,
+      "fields": [
+        "113年1月至113年12月全年薪資所得（金額萬元）",
+        "7月底受僱員工人數",
+        "7月經常性薪資（金額元）",
+        "年度",
+        "序號",
+        "職類別",
+        "行業別"
+      ],
+      "sha256": "f1b4dc629c69fa673a355d9e1703733002e21d541d8b66de7d09029bd11ea237"
+    },
+    "entry-wage-average": {
+      "periods": {
+        "年度": [
+          "114"
+        ]
+      },
+      "numeric_cells": 416,
+      "status": "downloaded",
+      "url": "https://apiservice.mol.gov.tw/OdService/download/A17000000J-020066-J3o",
+      "rows": 228,
+      "fields": [
+        "占該教育程度別初任人員人數結構比（%）",
+        "年度",
+        "教育程度別",
+        "特性別",
+        "薪資平均數（千元）"
+      ],
+      "sha256": "9cd5e797504f4e49a314fa9b8ece0016ef81caa5619abca80b0f394f3145cbfa"
+    },
+    "entry-wage-distribution": {
+      "periods": {
+        "年度": [
+          "114"
+        ]
+      },
+      "numeric_cells": 257,
+      "status": "downloaded",
+      "url": "https://apiservice.mol.gov.tw/OdService/download/A17000000J-020066-aj4",
+      "rows": 57,
+      "fields": [
+        "年度",
+        "教育程度別",
+        "特性別",
+        "薪資D1（千元）",
+        "薪資D9（千元）",
+        "薪資Q1（千元）",
+        "薪資Q3（千元）",
+        "薪資中位數（千元）"
+      ],
+      "sha256": "c6ca7ca527e9d15f733b4b3e47ddb04715f8b83a29cc3e80d9885a9268e60392"
     }
   }
 }
