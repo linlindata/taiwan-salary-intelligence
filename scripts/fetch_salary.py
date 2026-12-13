@@ -12,6 +12,7 @@ sources["consumer-price-index"]="https://ws.dgbas.gov.tw/001/Upload/461/relfile/
 sources.update({"census-regional-services-2016":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231806/Mp02318.xml","census-regional-services-2021":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/233674/mp02318a110.xml"})
 sources.update({"monthly-unemployment":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/230038/mp0101a07.xml","regional-unemployment":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/230038/mp0101a10.xml"})
 sources.update({"employment-type-wages-2014":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/Mp05019.xml","employment-type-wages-2015":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/Mp05019A104.xml","employment-type-wages-2016":"https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/231704/MP05019A105.xml"})
+sources["labor-compensation-structure"]="https://ws.dgbas.gov.tw/001/Upload/461/relfile/11525/232593/mp05004.xml"
 report={}
 for name,url in sources.items():
     try:
