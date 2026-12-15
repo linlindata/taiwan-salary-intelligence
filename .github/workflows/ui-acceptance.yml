@@ -1,0 +1,99 @@
+name: Salary dashboard browser acceptance
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'index.html'
+      - 'official-dashboard.js'
+      - '.github/workflows/ui-acceptance.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium and Playwright
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Test desktop, tablet and mobile with repository data
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 > /tmp/salary-http.log 2>&1 &
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright, expect
+          from pathlib import Path
+          import time
+          from urllib.request import urlopen
+          for _ in range(30):
+              try:
+                  urlopen("http://127.0.0.1:8765/", timeout=2).close()
+                  break
+              except OSError:
+                  time.sleep(.5)
+          else:
+              raise RuntimeError("Local test server unavailable")
+          Path("ui-test-results").mkdir(exist_ok=True)
+          failures=[]
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch()
+              for label,width,height in [("desktop",1440,900),("tablet",820,1180),("mobile",390,844)]:
+                  page=browser.new_page(viewport={"width":width,"height":height},device_scale_factor=1)
+                  errors=[]
+                  page.on("pageerror",lambda error: errors.append(str(error)))
+                  try:
+                      page.goto("http://127.0.0.1:8765/#salary")
+                      expect(page.locator(".job-item").first).to_be_visible(timeout=30000)
+                      expect(page.locator("#primary-nav a[aria-current=page]")).to_have_attribute("href","#salary")
+                      count=page.locator(".job-item").count()
+                      assert count>0
+                      page.locator("#salary-sort").select_option("monthly")
+                      expect(page.locator(".job-item").first).to_be_visible()
+                      page.locator("#salary-job").fill("主管")
+                      expect(page.locator(".job-item").first).to_be_visible()
+                      page.locator("#salary-clear").click()
+                      expect(page.locator(".job-item").first).to_be_visible()
+                      page.get_by_role("button",name="薪資級距",exact=True).click()
+                      expect(page.locator(".salary-band").first).to_be_visible()
+                      page.get_by_role("button",name="職業探索",exact=True).click()
+                      expect(page.locator(".job-item").first).to_be_visible()
+                      if width>700:
+                          page.locator(".job-item").first.click()
+                          expect(page.locator(".job-detail")).to_be_visible()
+                      def check_width(name):
+                          assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 2"),f"{label}/{name}: horizontal page overflow"
+                          page.screenshot(path=f"ui-test-results/{label}-{name}.png",full_page=True)
+                      check_width("salary")
+                      for route,selector in [("company","#nc-chart .company-row"),("career","#nr-rank .newbar"),("analysis","#nt-chart svg"),("sources","#source-list div")]:
+                          page.locator(f'#primary-nav a[href="#{route}"]').click()
+                          expect(page.locator(f'#primary-nav a[href="#{route}"]')).to_have_attribute("aria-current","page")
+                          if route=="sources":
+                              page.locator("#source-catalog summary").click()
+                          expect(page.locator(selector).first).to_be_visible(timeout=30000)
+                          check_width(route)
+                      page.locator('#primary-nav a[href="#analysis"]').click()
+                      for route in ["official-occupation","query","matrix","benchmark","monthly","raw","official-trend"]:
+                          page.locator("#analysis-mode").select_option(route)
+                          expect(page.locator("#"+route)).to_be_visible()
+                          assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 2"),f"{label}/{route}: horizontal page overflow"
+                      assert not errors, "; ".join(errors)
+                      print(f"PASS: {label} {width}x{height}")
+                  except Exception as exc:
+                      failures.append(f"{label}: {exc}; page errors: {errors}")
+                      page.screenshot(path=f"ui-test-results/{label}-failure.png",full_page=True)
+                  finally:
+                      page.close()
+              browser.close()
+          if failures:
+              raise AssertionError("\n".join(failures))
+          PY
+      - name: Save acceptance screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: salary-dashboard-ui
+          path: ui-test-results/
